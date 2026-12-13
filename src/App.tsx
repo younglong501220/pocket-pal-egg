@@ -55,7 +55,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-zinc-950 via-zinc-900 to-neutral-950 text-zinc-100 flex flex-col items-center justify-between p-3 sm:p-6 overflow-x-hidden select-none font-sans">
       {/* Top Retro Branding Header */}
-      <header className="w-full max-w-4xl flex items-center justify-between py-2 px-1">
+      <header data-fit="keep" className="w-full max-w-4xl flex items-center justify-between py-2 px-1">
         <div className="flex items-center gap-2.5">
           <div className="w-8 h-8 rounded-lg bg-pink-600 flex items-center justify-center font-bold text-white shadow-lg text-sm font-mono border border-pink-400">
             蛋
@@ -85,7 +85,8 @@ export default function App() {
       {/* Main Interactive Stage */}
       <main className="flex-1 flex flex-col items-center justify-center py-4 w-full max-w-4xl gap-6">
         {/* Pocket pal egg unit */}
-        <div className="relative">
+        {/* 手機上把蛋形裝置縮放（可放大到 1.25 倍）到剛好一屏，液晶畫面更清楚 */}
+        <div data-fit="block" data-fit-max="1.25" className="relative">
           <PocketPalDevice
             state={state}
             shell={SHELL_THEMES[currentShell]}
