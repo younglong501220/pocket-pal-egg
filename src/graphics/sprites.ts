@@ -1,4 +1,4 @@
-// Tamagotchi 1996 Pixel Sprites (16x16 dot matrices)
+// PocketPal Pixel Sprites (16x16 dot matrices)
 // '.' = transparent, 'X' = dark LCD pixel
 
 export const SPRITES: Record<string, string[]> = {
@@ -58,7 +58,7 @@ export const SPRITES: Record<string, string[]> = {
     "................"
   ],
 
-  // Babytchi (嬰兒期)
+  // Pip (嬰兒期)
   baby1: [
     "................",
     ".....XXXXXX.....",
@@ -132,7 +132,7 @@ export const SPRITES: Record<string, string[]> = {
     "................"
   ],
 
-  // Marutchi (幼兒期)
+  // Roundy (幼兒期)
   child1: [
     "......XXXX......",
     "....XX....XX....",
@@ -206,7 +206,7 @@ export const SPRITES: Record<string, string[]> = {
     "................"
   ],
 
-  // Tamatchi (青少年期)
+  // Scampy (青少年期)
   teen1: [
     ".....XXXXXX.....",
     "....X......X....",
@@ -280,8 +280,8 @@ export const SPRITES: Record<string, string[]> = {
     "................"
   ],
 
-  // Mametchi 豆豆兔 (成犬/天資優異)
-  mametchi1: [
+  // Bunno 豆豆兔 (成犬/天資優異)
+  bunno1: [
     ".XXXX......XXXX.",
     ".X..X......X..X.",
     ".X..X......X..X.",
@@ -299,7 +299,7 @@ export const SPRITES: Record<string, string[]> = {
     "....XX....XX....",
     "...XXXX..XXXX..."
   ],
-  mametchi2: [
+  bunno2: [
     ".XXXX......XXXX.",
     ".X..X......X..X.",
     ".X..X......X..X.",
@@ -317,7 +317,7 @@ export const SPRITES: Record<string, string[]> = {
     "...XXXX..XXXX...",
     "....XX....XX...."
   ],
-  mametchiLookLeft: [
+  bunnoLookLeft: [
     ".XXXX......XXXX.",
     ".X..X......X..X.",
     ".X..X......X..X.",
@@ -335,7 +335,7 @@ export const SPRITES: Record<string, string[]> = {
     "....XX....XX....",
     "...XXXX..XXXX..."
   ],
-  mametchiLookRight: [
+  bunnoLookRight: [
     ".XXXX......XXXX.",
     ".X..X......X..X.",
     ".X..X......X..X.",
@@ -354,8 +354,8 @@ export const SPRITES: Record<string, string[]> = {
     "...XXXX..XXXX..."
   ],
 
-  // Ginjirotchi 企鵝 (活躍型)
-  ginjirotchi1: [
+  // Waddle 企鵝 (活躍型)
+  waddle1: [
     "......XXXX......",
     "....XX....XX....",
     "...X........X...",
@@ -373,7 +373,7 @@ export const SPRITES: Record<string, string[]> = {
     "...XXXX..XXXX...",
     "................"
   ],
-  ginjirotchi2: [
+  waddle2: [
     "......XXXX......",
     "....XX....XX....",
     "...X...X..X.X...",
@@ -392,8 +392,8 @@ export const SPRITES: Record<string, string[]> = {
     "................"
   ],
 
-  // Kuchipatchi 大嘴鴨 (好食愛吃型)
-  kuchipatchi1: [
+  // Duckle 大嘴鴨 (好食愛吃型)
+  duckle1: [
     "....XXXXXXXX....",
     "..XX........XX..",
     ".X............X.",
@@ -411,7 +411,7 @@ export const SPRITES: Record<string, string[]> = {
     "...XXXX..XXXX...",
     "................"
   ],
-  kuchipatchi2: [
+  duckle2: [
     "....XXXXXXXX....",
     "..XX........XX..",
     ".X...X....X...X.",
@@ -430,8 +430,8 @@ export const SPRITES: Record<string, string[]> = {
     "................"
   ],
 
-  // Masktchi 面具忍者
-  masktchi1: [
+  // Shade 面具忍者
+  shade1: [
     ".....XXXXXX.....",
     "...XX......XX...",
     "..X..........X..",
@@ -449,7 +449,7 @@ export const SPRITES: Record<string, string[]> = {
     "................",
     "................"
   ],
-  masktchi2: [
+  shade2: [
     ".....XXXXXX.....",
     "...XX......XX...",
     "..X..........X..",
@@ -468,8 +468,8 @@ export const SPRITES: Record<string, string[]> = {
     "................"
   ],
 
-  // Oyajitchi 鬍子大叔雞 (秘密進化)
-  oyajitchi1: [
+  // Beret Uncle 鬍子大叔雞 (秘密進化)
+  beretuncle1: [
     "....XXXXXXXX....",
     "...XXXXXXXXXX...",
     "..XXXXXXXXXXXX..",
@@ -487,7 +487,7 @@ export const SPRITES: Record<string, string[]> = {
     "................",
     "................"
   ],
-  oyajitchi2: [
+  beretuncle2: [
     "....XXXXXXXX....",
     "...XXXXXXXXXX...",
     "..XXXXXXXXXXXX..",

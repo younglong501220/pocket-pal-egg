@@ -1,11 +1,11 @@
 import React, { useState } from 'react';
-import { useTamagotchi } from './hooks/useTamagotchi';
-import { TamagotchiDevice } from './components/TamagotchiDevice';
+import { usePocketPal } from './hooks/usePocketPal';
+import { PocketPalDevice } from './components/PocketPalDevice';
 import { QuickSettingsBar } from './components/QuickSettingsBar';
 import { EvolutionModal } from './components/EvolutionModal';
 import { DiaryModal } from './components/DiaryModal';
 import { SHELL_THEMES } from './constants/shells';
-import { ShellTheme } from './types/tamagotchi';
+import { ShellTheme } from './types/pocketpal';
 import { sound } from './audio/synth';
 import { Sparkles, Gamepad2, Info } from 'lucide-react';
 
@@ -29,7 +29,7 @@ export default function App() {
     resetPet,
     hatchInstantly,
     setTimeSpeed,
-  } = useTamagotchi();
+  } = usePocketPal();
 
   const [currentShell, setCurrentShell] = useState<ShellTheme>('pink');
   const [isBacklit, setIsBacklit] = useState<boolean>(false);
@@ -62,10 +62,10 @@ export default function App() {
           </div>
           <div>
             <h1 className="text-base sm:text-lg font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-pink-300 to-rose-300 font-mono">
-              TAMAGOTCHI 1996
+              POCKET PAL
             </h1>
             <p className="text-[11px] text-zinc-400">
-              元祖初代電子雞 · LCD 灰綠點陣液晶 · 三鍵經典復刻
+              初代掌上蛋寵 · LCD 灰綠點陣液晶 · 三鍵經典復刻
             </p>
           </div>
         </div>
@@ -84,9 +84,9 @@ export default function App() {
 
       {/* Main Interactive Stage */}
       <main className="flex-1 flex flex-col items-center justify-center py-4 w-full max-w-4xl gap-6">
-        {/* Tamagotchi Physical Egg Unit */}
+        {/* Pocket pal egg unit */}
         <div className="relative">
-          <TamagotchiDevice
+          <PocketPalDevice
             state={state}
             shell={SHELL_THEMES[currentShell]}
             isBacklit={isBacklit}
@@ -172,7 +172,7 @@ export default function App() {
           <div className="flex items-center justify-between border-b border-zinc-800 pb-2">
             <h4 className="font-bold text-amber-300 flex items-center gap-1.5">
               <Gamepad2 size={14} />
-              <span>1996 經典 8 大功能圖示使用指南</span>
+              <span>經典 8 大功能圖示使用指南</span>
             </h4>
             <button
               type="button"
@@ -221,7 +221,7 @@ export default function App() {
 
       {/* Footer */}
       <footer className="w-full max-w-4xl text-center py-2 text-[11px] text-zinc-500 flex flex-wrap items-center justify-center gap-3">
-        <span>© 1996 BANDAI Recreation</span>
+        <span>© 口袋蛋寵 · 原創復古掌機</span>
         <span>·</span>
         <span className="flex items-center gap-1">
           <Sparkles size={11} className="text-amber-400" />

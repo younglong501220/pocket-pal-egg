@@ -1,15 +1,15 @@
 export type Stage = 'EGG' | 'BABY' | 'CHILD' | 'TEEN' | 'ADULT' | 'DEAD';
 
 export type AdultCharacter = 
-  | 'MAMETCHI'      // Perfect care, high discipline (Classic smart bunny)
-  | 'GINJIROTCHI'   // Good care, active (Penguin)
-  | 'KUCHIPATCHI'   // Medium care, big eater (Duck-billed cute creature)
-  | 'MASKTCHI'      // Medium-low care, shy (Masked ninja)
-  | 'OYAJITCHI';    // Secret special adult (Uncle with beret)
+  | 'BUNNO'      // Perfect care, high discipline (Classic smart bunny)
+  | 'WADDLE'   // Good care, active (Penguin)
+  | 'DUCKLE'   // Medium care, big eater (Duck-billed cute creature)
+  | 'SHADE'      // Medium-low care, shy (Masked ninja)
+  | 'BERETUNCLE';    // Secret special adult (Uncle with beret)
 
-export interface TamagotchiState {
+export interface PocketPalState {
   stage: Stage;
-  characterId: AdultCharacter | 'BABYTCHI' | 'MARUTCHI' | 'TAMATCHI';
+  characterId: AdultCharacter | 'BABYPIP' | 'ROUNDY' | 'SCAMPY';
   name: string;
   age: number;          // In "days" or virtual years
   weight: number;       // Grams (e.g. 5g - 99g)

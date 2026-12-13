@@ -1,10 +1,10 @@
 import React from 'react';
-import { TamagotchiState } from '../types/tamagotchi';
+import { PocketPalState } from '../types/pocketpal';
 
 interface DiaryModalProps {
   isOpen: boolean;
   onClose: () => void;
-  state: TamagotchiState;
+  state: PocketPalState;
 }
 
 export const DiaryModal: React.FC<DiaryModalProps> = ({
@@ -22,7 +22,7 @@ export const DiaryModal: React.FC<DiaryModalProps> = ({
       .padStart(2, '0')}:${d.getSeconds().toString().padStart(2, '0')}`;
   };
 
-  const getLogBadge = (type: TamagotchiState['eventLogs'][0]['type']) => {
+  const getLogBadge = (type: PocketPalState['eventLogs'][0]['type']) => {
     switch (type) {
       case 'birth':
         return 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30';
@@ -55,7 +55,7 @@ export const DiaryModal: React.FC<DiaryModalProps> = ({
           <div>
             <h3 className="text-lg font-bold text-zinc-100 flex items-center gap-2">
               <span>📝</span>
-              <span>電子雞成長照顧日記</span>
+              <span>蛋寵成長照顧日記</span>
             </h3>
             <p className="text-xs text-zinc-400 mt-0.5">
               累計數據：餵食 {state.stats.mealsEaten + state.stats.snacksEaten} 次 · 打掃 {state.stats.poopsCleaned} 次便便 · 遊戲獲勝 {state.stats.gamesWon} 回

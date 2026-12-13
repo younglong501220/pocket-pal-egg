@@ -1,12 +1,12 @@
 import React, { useRef, useEffect } from 'react';
 import { EVOLUTION_GUIDE, EvolutionNode } from '../constants/evolution';
 import { drawSprite } from '../graphics/renderer';
-import { TamagotchiState } from '../types/tamagotchi';
+import { PocketPalState } from '../types/pocketpal';
 
 interface EvolutionModalProps {
   isOpen: boolean;
   onClose: () => void;
-  currentState: TamagotchiState;
+  currentState: PocketPalState;
 }
 
 const EvolutionPreviewCard: React.FC<{
@@ -85,7 +85,7 @@ export const EvolutionModal: React.FC<EvolutionModalProps> = ({
           <div>
             <h3 className="text-lg font-bold text-zinc-100 flex items-center gap-2">
               <span>📖</span>
-              <span>1996 拓麻歌子成長進化圖鑑</span>
+              <span>口袋蛋寵成長進化圖鑑</span>
             </h3>
             <p className="text-xs text-zinc-400 mt-0.5">
               依照你的照料用心程度、管教次數與體重，將會蛻變為不同性格的成年雞！
@@ -106,9 +106,9 @@ export const EvolutionModal: React.FC<EvolutionModalProps> = ({
             {EVOLUTION_GUIDE.map((node) => {
               const isCurrent =
                 (node.id === 'EGG' && currentState.stage === 'EGG') ||
-                (node.id === 'BABYTCHI' && currentState.characterId === 'BABYTCHI' && currentState.stage === 'BABY') ||
-                (node.id === 'MARUTCHI' && currentState.characterId === 'MARUTCHI') ||
-                (node.id === 'TAMATCHI' && currentState.characterId === 'TAMATCHI') ||
+                (node.id === 'BABYPIP' && currentState.characterId === 'BABYPIP' && currentState.stage === 'BABY') ||
+                (node.id === 'ROUNDY' && currentState.characterId === 'ROUNDY') ||
+                (node.id === 'SCAMPY' && currentState.characterId === 'SCAMPY') ||
                 (node.id === currentState.characterId);
 
               return (

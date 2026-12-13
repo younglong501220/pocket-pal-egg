@@ -1,9 +1,9 @@
 import React, { useRef, useEffect } from 'react';
-import { TamagotchiState, MenuType } from '../types/tamagotchi';
+import { PocketPalState, MenuType } from '../types/pocketpal';
 import { renderLCD } from '../graphics/renderer';
 
 interface DeviceScreenProps {
-  state: TamagotchiState;
+  state: PocketPalState;
   selectedIcon: number;
   activeMenu: MenuType;
   menuIndex: number;

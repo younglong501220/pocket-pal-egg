@@ -1,10 +1,10 @@
 import { SPRITES } from './sprites';
-import { TamagotchiState, MenuType } from '../types/tamagotchi';
+import { PocketPalState, MenuType } from '../types/pocketpal';
 
 export interface RenderContext {
   canvas: HTMLCanvasElement;
   ctx: CanvasRenderingContext2D;
-  state: TamagotchiState;
+  state: PocketPalState;
   activeMenu: MenuType;
   menuIndex: number;
   statusPageIndex: number;
@@ -46,7 +46,7 @@ export function drawSprite(
 }
 
 export function getPetCurrentSprite(
-  state: TamagotchiState,
+  state: PocketPalState,
   frameToggle: boolean,
   action?: 'lookLeft' | 'lookRight' | 'neutral'
 ): string {
@@ -75,22 +75,22 @@ export function getPetCurrentSprite(
   }
 
   if (stage === 'ADULT') {
-    if (characterId === 'GINJIROTCHI') {
-      return frameToggle ? 'ginjirotchi1' : 'ginjirotchi2';
+    if (characterId === 'WADDLE') {
+      return frameToggle ? 'waddle1' : 'waddle2';
     }
-    if (characterId === 'KUCHIPATCHI') {
-      return frameToggle ? 'kuchipatchi1' : 'kuchipatchi2';
+    if (characterId === 'DUCKLE') {
+      return frameToggle ? 'duckle1' : 'duckle2';
     }
-    if (characterId === 'MASKTCHI') {
-      return frameToggle ? 'masktchi1' : 'masktchi2';
+    if (characterId === 'SHADE') {
+      return frameToggle ? 'shade1' : 'shade2';
     }
-    if (characterId === 'OYAJITCHI') {
-      return frameToggle ? 'oyajitchi1' : 'oyajitchi2';
+    if (characterId === 'BERETUNCLE') {
+      return frameToggle ? 'beretuncle1' : 'beretuncle2';
     }
-    // Default Mametchi
-    if (action === 'lookLeft') return 'mametchiLookLeft';
-    if (action === 'lookRight') return 'mametchiLookRight';
-    return frameToggle ? 'mametchi1' : 'mametchi2';
+    // Default Bunno
+    if (action === 'lookLeft') return 'bunnoLookLeft';
+    if (action === 'lookRight') return 'bunnoLookRight';
+    return frameToggle ? 'bunno1' : 'bunno2';
   }
 
   if (stage === 'DEAD') {

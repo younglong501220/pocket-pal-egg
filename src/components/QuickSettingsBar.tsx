@@ -1,7 +1,7 @@
 import React from 'react';
 import { Volume2, VolumeX, Lightbulb, Sun, Zap, RotateCcw, BookOpen, Clock, Palette } from 'lucide-react';
 import { SHELL_THEMES } from '../constants/shells';
-import { ShellTheme, TamagotchiState } from '../types/tamagotchi';
+import { ShellTheme, PocketPalState } from '../types/pocketpal';
 import { sound } from '../audio/synth';
 
 interface QuickSettingsBarProps {
@@ -13,7 +13,7 @@ interface QuickSettingsBarProps {
   onToggleMute: () => void;
   timeSpeed: number;
   onSetTimeSpeed: (speed: number) => void;
-  state: TamagotchiState;
+  state: PocketPalState;
   onHatchInstantly: () => void;
   onResetPet: () => void;
   onOpenEvolution: () => void;
@@ -186,7 +186,7 @@ export const QuickSettingsBar: React.FC<QuickSettingsBarProps> = ({
           <button
             type="button"
             onClick={() => {
-              if (window.confirm('確定要重新開始培育一顆新的拓麻歌子蛋嗎？當前的進度將會被清除。')) {
+              if (window.confirm('確定要重新開始培育一顆新的口袋蛋寵蛋嗎？當前的進度將會被清除。')) {
                 onResetPet();
               }
             }}

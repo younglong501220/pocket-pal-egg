@@ -1,9 +1,9 @@
 import React, { useState, useEffect } from 'react';
-import { TamagotchiState, MenuType, ShellStyle } from '../types/tamagotchi';
+import { PocketPalState, MenuType, ShellStyle } from '../types/pocketpal';
 import { DeviceScreen } from './DeviceScreen';
 
-interface TamagotchiDeviceProps {
-  state: TamagotchiState;
+interface PocketPalDeviceProps {
+  state: PocketPalState;
   shell: ShellStyle;
   isBacklit: boolean;
   selectedIcon: number;
@@ -22,7 +22,7 @@ interface TamagotchiDeviceProps {
   onPressC: () => void;
 }
 
-export const TamagotchiDevice: React.FC<TamagotchiDeviceProps> = ({
+export const PocketPalDevice: React.FC<PocketPalDeviceProps> = ({
   state,
   shell,
   isBacklit,
@@ -122,7 +122,7 @@ export const TamagotchiDevice: React.FC<TamagotchiDeviceProps> = ({
         {/* Vintage Golden Foil Brand Title */}
         <div className="font-extrabold tracking-[0.25em] text-xs sm:text-sm text-amber-200 drop-shadow-[0_1.5px_2px_rgba(0,0,0,0.85)] mt-1 mb-2 font-mono flex items-center gap-1.5">
           <span className="text-[10px] text-amber-300/70">★</span>
-          <span>TAMAGOTCHI</span>
+          <span>POCKET PAL</span>
           <span className="text-[10px] text-amber-300/70">★</span>
         </div>
 
@@ -215,9 +215,9 @@ export const TamagotchiDevice: React.FC<TamagotchiDeviceProps> = ({
           </div>
         </div>
 
-        {/* Vintage Bandai / 1996 Bottom Stamp */}
+        {/* Bottom stamp */}
         <div className="mt-4 text-[9px] font-mono text-white/50 tracking-widest uppercase">
-          1996 BANDAI RECREATION
+          POCKET PAL ORIGINAL
         </div>
       </div>
     </div>

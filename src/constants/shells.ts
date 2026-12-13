@@ -1,9 +1,9 @@
-import { ShellStyle } from '../types/tamagotchi';
+import { ShellStyle } from '../types/pocketpal';
 
 export const SHELL_THEMES: Record<string, ShellStyle> = {
   pink: {
     id: 'pink',
-    name: '經典粉紅 (1996 Classic Pink)',
+    name: '經典粉紅 (Classic Pink)',
     nameEn: 'Classic Pink & Yellow',
     bodyGradient: 'radial-gradient(circle at 35% 30%, #ff85a2 0%, #e84393 68%, #c02656 100%)',
     borderColor: '#ff7675',

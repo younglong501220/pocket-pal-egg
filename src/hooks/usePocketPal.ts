@@ -1,13 +1,15 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
-import { TamagotchiState, MenuType, AdultCharacter } from '../types/tamagotchi';
+import { PocketPalState, MenuType, AdultCharacter } from '../types/pocketpal';
 import { sound } from '../audio/synth';
 
-const STORAGE_KEY = 'tamagotchi_save_v1';
+const STORAGE_KEY = 'pocketpal_save_v1';
+const OLD_STORAGE_KEY = 'tamagotchi_save_v1';
+const OLD_ID_MAP: Record<string, string> = { MAMETCHI: 'BUNNO', GINJIROTCHI: 'WADDLE', KUCHIPATCHI: 'DUCKLE', MASKTCHI: 'SHADE', OYAJITCHI: 'BERETUNCLE', BABYTCHI: 'BABYPIP', MARUTCHI: 'ROUNDY', TAMATCHI: 'SCAMPY' };
 
-const INITIAL_STATE: TamagotchiState = {
+const INITIAL_STATE: PocketPalState = {
   stage: 'EGG',
-  characterId: 'BABYTCHI',
-  name: '小拓麻',
+  characterId: 'BABYPIP',
+  name: '小蛋寵',
   age: 0,
   weight: 5,
   hunger: 2,
@@ -42,13 +44,14 @@ const INITIAL_STATE: TamagotchiState = {
   ],
 };
 
-export function useTamagotchi() {
-  const [state, setState] = useState<TamagotchiState>(() => {
+export function usePocketPal() {
+  const [state, setState] = useState<PocketPalState>(() => {
     if (typeof window !== 'undefined') {
       try {
-        const saved = localStorage.getItem(STORAGE_KEY);
+        const saved = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(OLD_STORAGE_KEY);
         if (saved) {
           const parsed = JSON.parse(saved);
+          if (parsed.characterId && OLD_ID_MAP[parsed.characterId]) parsed.characterId = OLD_ID_MAP[parsed.characterId];
           return {
             ...INITIAL_STATE,
             ...parsed,
@@ -82,7 +85,7 @@ export function useTamagotchi() {
   const stateRef = useRef(state);
   stateRef.current = state;
 
-  const logEvent = useCallback((text: string, type: TamagotchiState['eventLogs'][0]['type']) => {
+  const logEvent = useCallback((text: string, type: PocketPalState['eventLogs'][0]['type']) => {
     setState((prev) => ({
       ...prev,
       eventLogs: [
@@ -136,13 +139,13 @@ export function useTamagotchi() {
           next.eggTimer = Math.max(0, next.eggTimer - 1 * multiplier);
           if (next.eggTimer === 0) {
             next.stage = 'BABY';
-            next.characterId = 'BABYTCHI';
+            next.characterId = 'BABYPIP';
             next.hunger = 4;
             next.happiness = 4;
             next.bornTime = now;
             sound.soundHatch();
             setTimeout(() => {
-              logEvent('🥚 蛋孵化了！一隻活潑的嬰兒雞 (Babytchi) 破殼而出！', 'birth');
+              logEvent('🥚 蛋孵化了！一隻活潑的嬰兒蛋寵 (Pip) 破殼而出！', 'birth');
             }, 0);
           }
           return next;
@@ -199,29 +202,29 @@ export function useTamagotchi() {
         // 7. Evolution Logic
         if (next.stage === 'BABY' && next.age >= 1) {
           next.stage = 'CHILD';
-          next.characterId = 'MARUTCHI';
+          next.characterId = 'ROUNDY';
           sound.soundEvolve();
           setTimeout(() => {
-            logEvent('✨ 進化了！成長為圓滾滾的幼童雞 (Marutchi)！', 'evolve');
+            logEvent('✨ 進化了！成長為圓滾滾的幼童雞 (Roundy)！', 'evolve');
           }, 0);
         } else if (next.stage === 'CHILD' && next.age >= 3) {
           next.stage = 'TEEN';
-          next.characterId = 'TAMATCHI';
+          next.characterId = 'SCAMPY';
           sound.soundEvolve();
           setTimeout(() => {
-            logEvent('✨ 踏入青春期！成長為活力充沛的少年雞 (Tamatchi)！', 'evolve');
+            logEvent('✨ 踏入青春期！成長為活力充沛的少年雞 (Scampy)！', 'evolve');
           }, 0);
         } else if (next.stage === 'TEEN' && next.age >= 5) {
           next.stage = 'ADULT';
-          let adultType: AdultCharacter = 'KUCHIPATCHI';
+          let adultType: AdultCharacter = 'DUCKLE';
           if (next.discipline >= 75 && next.mistakesCount <= 1) {
-            adultType = 'MAMETCHI'; // High IQ model pet
+            adultType = 'BUNNO'; // High IQ model pet
           } else if (next.discipline >= 50) {
-            adultType = 'GINJIROTCHI'; // Active penguin
+            adultType = 'WADDLE'; // Active penguin
           } else if (next.discipline < 25) {
-            adultType = 'MASKTCHI'; // Ninja
+            adultType = 'SHADE'; // Ninja
           } else if (next.stats.mealsEaten >= 25 && next.weight >= 40) {
-            adultType = 'OYAJITCHI'; // Secret uncle
+            adultType = 'BERETUNCLE'; // Secret uncle
           }
           next.characterId = adultType;
           sound.soundEvolve();
@@ -236,7 +239,7 @@ export function useTamagotchi() {
             next.stage = 'DEAD';
             sound.soundDeath();
             setTimeout(() => {
-              logEvent('🪦 電子雞因為過度飢餓與重病離開了世界... (按 C 鍵重獲新生)', 'death');
+              logEvent('🪦 蛋寵因為過度飢餓與重病離開了世界... (按 C 鍵重獲新生)', 'death');
             }, 0);
           }
         }
@@ -389,7 +392,7 @@ export function useTamagotchi() {
         setState((prev) => {
           const nextSleeping = !prev.isSleeping;
           logEvent(
-            nextSleeping ? '🌙 關上了電燈，讓電子雞好好安睡。' : '☀️ 打開了電燈，電子雞精神抖擻地醒來了！',
+            nextSleeping ? '🌙 關上了電燈，讓蛋寵好好安睡。' : '☀️ 打開了電燈，蛋寵精神抖擻地醒來了！',
             'sleep'
           );
           return { ...prev, isSleeping: nextSleeping };
@@ -416,7 +419,7 @@ export function useTamagotchi() {
           }));
           sound.soundHeal();
           triggerAnimation('MEDICINE');
-          logEvent('💉 施打了特效針劑，電子雞康復了！', 'heal');
+          logEvent('💉 施打了特效針劑，蛋寵康復了！', 'heal');
         } else {
           sound.soundCancel();
         }
@@ -473,7 +476,7 @@ export function useTamagotchi() {
   }, []);
 
   const resetPet = useCallback(() => {
-    const fresh: TamagotchiState = {
+    const fresh: PocketPalState = {
       ...INITIAL_STATE,
       bornTime: Date.now(),
       lastTick: Date.now(),
@@ -500,7 +503,7 @@ export function useTamagotchi() {
       return {
         ...prev,
         stage: 'BABY',
-        characterId: 'BABYTCHI',
+        characterId: 'BABYPIP',
         eggTimer: 0,
         hunger: 4,
         happiness: 4,

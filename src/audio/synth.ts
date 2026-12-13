@@ -1,6 +1,6 @@
-// 1996 Retro Tamagotchi 8-bit Web Audio Synthesizer
+// Retro PocketPal 8-bit Web Audio Synthesizer
 
-class TamagotchiSoundEngine {
+class PocketPalSoundEngine {
   private ctx: AudioContext | null = null;
   private isMuted: boolean = false;
   private volume: number = 0.25;
@@ -147,4 +147,4 @@ class TamagotchiSoundEngine {
   }
 }
 
-export const sound = new TamagotchiSoundEngine();
+export const sound = new PocketPalSoundEngine();
