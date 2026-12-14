@@ -1,6 +1,0 @@
-{
-  "name": "口袋蛋寵 Pocket Pal",
-  "description": "原創掌上蛋寵遊戲，擁有 LCD 灰綠點陣液晶螢幕、三鍵實體操作、8-bit 嗶嗶音效、多階段進化與照顧系統。",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
